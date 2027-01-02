@@ -36,8 +36,8 @@ jobs:
 
         -   name: Download auto
             run: |
-                auto_download_url="$(curl -fsSL https://api.github.com/repos/intuit/auto/releases/tags/$AUTO_VERSION | jq -r '.assets[] | select(.name == "auto-linux.gz") | .browser_download_url')"
-                wget -O- "$auto_download_url" | gunzip > ~/auto
+                set -o pipefail
+                curl -fsSL "https://github.com/intuit/auto/releases/download/${AUTO_VERSION}/auto-linux.gz" | gunzip > ~/auto
                 chmod a+x ~/auto
 
         -   name: Query 'auto' on type of the release
