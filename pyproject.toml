@@ -9,6 +9,7 @@ dev = [
     { include-group = "test" }
 ]
 doc = [
+    { include-group = "minify" },
     "sphinx <7",
     "pydata-sphinx-theme >= 0.13",
     "sphinxcontrib.apidoc >= 0.3"
@@ -79,6 +80,7 @@ dev = [
     "types-PyYAML"
 ]
 doc = [
+    "neurodocker[minify]",
     "sphinx <7",
     "pydata-sphinx-theme >= 0.13",
     "sphinxcontrib.apidoc >= 0.3"

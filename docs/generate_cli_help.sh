@@ -1,4 +1,5 @@
 #! /bin/bash
+set -euo pipefail
 
 # quick and dirty way to make sure the CLI help is up to date
 
