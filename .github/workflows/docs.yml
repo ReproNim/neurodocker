@@ -1,6 +1,15 @@
 ---
+name: Docs
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 on:
     push:
+        branches:
+        -   master
+    pull_request:
         branches:
         -   master
 permissions:
@@ -10,6 +19,8 @@ jobs:
         runs-on: ubuntu-latest
         steps:
         -   uses: actions/checkout@v6
+            with:
+                fetch-depth: 0
         -   name: Set up Python
             uses: actions/setup-python@v7
             with:
@@ -22,6 +33,7 @@ jobs:
                 make -C docs list
                 sphinx-build docs docs-build
         -   name: Deploy
+            if: github.event_name == 'push' && github.ref == 'refs/heads/master'
             uses: JamesIves/github-pages-deploy-action@v4
             with:
                 folder: docs-build # The folder the action should deploy.
