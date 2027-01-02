@@ -460,7 +460,7 @@ docker<span class="w"> </span>build<span class="w"> </span>--tag<span class="w">
 
 docker<span class="w"> </span>build<span class="w"> </span>--tag<span class="w"> </span>fsl:6.0.4<span class="w"> </span>--file<span class="w"> </span>fsl604.Dockerfile<span class="w"> </span>.
 
-<span class="c1"># Run fsl&#39;s bet program.</span>
+<span class="c1"># Run fsl's bet program.</span>
 docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>fsl:6.0.4<span class="w"> </span>bet
 </pre></div>
 </div>
@@ -541,7 +541,7 @@ Miniconda and nipype is optional but recommended to use CAT12 from NiPype.</p>
 <span class="w">    </span>--cat12<span class="w"> </span><span class="nv">version</span><span class="o">=</span>r2166_R2017b<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--miniconda<span class="w"> </span><span class="se">\</span>
 <span class="w">     </span><span class="nv">version</span><span class="o">=</span>latest<span class="w"> </span><span class="se">\</span>
-<span class="w">     </span><span class="nv">conda_install</span><span class="o">=</span><span class="s1">&#39;python=3.11 traits nipype numpy scipy h5py scikit-image&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span><span class="nv">conda_install</span><span class="o">=</span><span class="s1">'python=3.11 traits nipype numpy scipy h5py scikit-image'</span><span class="w"> </span><span class="se">\</span>
 &gt;<span class="w"> </span>cat12-r2166_R2017b.Dockerfile
 
 docker<span class="w"> </span>build<span class="w"> </span>--tag<span class="w"> </span>cat12:r2166_R2017b<span class="w"> </span>--file<span class="w"> </span>cat12-r2166_R2017b.Dockerfile<span class="w"> </span>.

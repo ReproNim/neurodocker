@@ -397,7 +397,7 @@ This is a file that defines how to build a Docker image.</p>
 <span class="w">    </span>--pkg-manager<span class="w"> </span>apt<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--base-image<span class="w"> </span>neurodebian:bullseye<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--ants<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">2</span>.4.3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--miniconda<span class="w"> </span><span class="nv">version</span><span class="o">=</span>latest<span class="w"> </span><span class="nv">conda_install</span><span class="o">=</span><span class="s2">&quot;nipype notebook&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--miniconda<span class="w"> </span><span class="nv">version</span><span class="o">=</span>latest<span class="w"> </span><span class="nv">conda_install</span><span class="o">=</span><span class="s2">"nipype notebook"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--user<span class="w"> </span>nonroot
 </pre></div>
 </div>
@@ -413,7 +413,7 @@ neurodocker<span class="w"> </span>generate<span class="w"> </span>docker<span c
 <span class="w">    </span>--pkg-manager<span class="w"> </span>apt<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--base-image<span class="w"> </span>neurodebian:bullseye<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--ants<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">2</span>.4.3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--miniconda<span class="w"> </span><span class="nv">version</span><span class="o">=</span>latest<span class="w"> </span><span class="nv">conda_install</span><span class="o">=</span><span class="s2">&quot;nipype notebook&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--miniconda<span class="w"> </span><span class="nv">version</span><span class="o">=</span>latest<span class="w"> </span><span class="nv">conda_install</span><span class="o">=</span><span class="s2">"nipype notebook"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--user<span class="w"> </span>nonroot<span class="w"> </span>&gt;<span class="w"> </span>Dockerfile
 <span class="c1"># building a new image using the Dockerfile (use --file &lt;dockerfile_name&gt; option if other name is used)</span>
 docker<span class="w"> </span>build<span class="w"> </span>--tag<span class="w"> </span>nipype-ants<span class="w"> </span>.
@@ -444,7 +444,7 @@ a form of <code class="code docutils literal notranslate"><span class="pre">neur
 <span class="w">    </span>--pkg-manager<span class="w"> </span>apt<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--base-image<span class="w"> </span>neurodebian:bullseye<span class="se">\</span>
 <span class="w">    </span>--ants<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">2</span>.4.3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--miniconda<span class="w"> </span><span class="nv">version</span><span class="o">=</span>latest<span class="w"> </span><span class="nv">conda_install</span><span class="o">=</span><span class="s2">&quot;nipype notebook&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--miniconda<span class="w"> </span><span class="nv">version</span><span class="o">=</span>latest<span class="w"> </span><span class="nv">conda_install</span><span class="o">=</span><span class="s2">"nipype notebook"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--user<span class="w"> </span>nonroot
 </pre></div>
 </div>
@@ -460,7 +460,7 @@ neurodocker<span class="w"> </span>generate<span class="w"> </span>singularity<s
 <span class="w">    </span>--pkg-manager<span class="w"> </span>apt<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--base-image<span class="w"> </span>neurodebian:bullseye<span class="se">\</span>
 <span class="w">    </span>--ants<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">2</span>.4.3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--miniconda<span class="w"> </span><span class="nv">version</span><span class="o">=</span>latest<span class="w"> </span><span class="nv">conda_install</span><span class="o">=</span><span class="s2">&quot;nipype notebook&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--miniconda<span class="w"> </span><span class="nv">version</span><span class="o">=</span>latest<span class="w"> </span><span class="nv">conda_install</span><span class="o">=</span><span class="s2">"nipype notebook"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--user<span class="w"> </span>nonroot<span class="w"> </span>&gt;<span class="w"> </span>Singularity
 <span class="c1"># building a new image using the Singularity file</span>
 sudo<span class="w"> </span>singularity<span class="w"> </span>build<span class="w"> </span>nipype-ants.sif<span class="w"> </span>Singularity
@@ -500,8 +500,8 @@ docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </
 neurodocker<span class="w"> </span>minify<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--container<span class="w"> </span>to-minify<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--dir<span class="w"> </span>/usr/local<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">&quot;python -c &#39;a = 1 + 1; print(a)&#39;&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">&quot;python -c &#39;import os&#39;&quot;</span>
+<span class="w">  </span><span class="s2">"python -c 'a = 1 + 1; print(a)'"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"python -c 'import os'"</span>
 </pre></div>
 </div>
 <p>You will be given a list of all of the files that will be deleted. Review this list of
@@ -518,14 +518,14 @@ create a new Dockerfile that uses the minified image as a base image and then se
 environment variables.</p>
 </div>
 <p>The commands that were run during minification will (read: should) succeed:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>minified-python<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;a = 1 + 1; print(a)&quot;</span>
-docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>minified-python<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import os&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>minified-python<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"a = 1 + 1; print(a)"</span>
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>minified-python<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import os"</span>
 </pre></div>
 </div>
 <p>But commands not run during minification are <em>not guaranteed to succeed</em>. The following
 commands, for example, result in errors.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>minified-python<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;import math&#39;</span>
-docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>minified-python<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;import pathlib&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>minified-python<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import math'</span>
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>minified-python<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import pathlib'</span>
 docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>minified-python<span class="w"> </span>pip<span class="w"> </span>--help
 </pre></div>
 </div>

@@ -356,7 +356,7 @@
                 <article class="bd-article">
                   
   <h1>Source code for neurodocker.reproenv.types</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Define types used in ReproEnv.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Define types used in ReproEnv."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -370,22 +370,22 @@
 <span class="c1"># which will reproduce the Dockerfile or Singularity recipe.</span>
 <span class="c1"># Note that at the time of writing (04 March 2021), there is no version checking on the</span>
 <span class="c1"># renderer dictionary, so compatibility is not guaranteed.</span>
-<span class="n">REPROENV_SPEC_FILE_IN_CONTAINER</span> <span class="o">=</span> <span class="s2">&quot;/.reproenv.json&quot;</span>
+<span class="n">REPROENV_SPEC_FILE_IN_CONTAINER</span> <span class="o">=</span> <span class="s2">"/.reproenv.json"</span>
 
-<span class="n">allowed_installation_methods</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;binaries&quot;</span><span class="p">,</span> <span class="s2">&quot;source&quot;</span><span class="p">}</span>
-<span class="n">installation_methods_type</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;binaries&quot;</span><span class="p">,</span> <span class="s2">&quot;source&quot;</span><span class="p">]</span>
+<span class="n">allowed_installation_methods</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"binaries"</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">}</span>
+<span class="n">installation_methods_type</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"binaries"</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">]</span>
 
-<span class="n">allowed_pkg_managers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;apt&quot;</span><span class="p">,</span> <span class="s2">&quot;yum&quot;</span><span class="p">}</span>
-<span class="n">pkg_managers_type</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;apt&quot;</span><span class="p">,</span> <span class="s2">&quot;yum&quot;</span><span class="p">]</span>
+<span class="n">allowed_pkg_managers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"apt"</span><span class="p">,</span> <span class="s2">"yum"</span><span class="p">}</span>
+<span class="n">pkg_managers_type</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"apt"</span><span class="p">,</span> <span class="s2">"yum"</span><span class="p">]</span>
 
 <span class="c1"># Cross-reference the dictionary types below with the JSON schemas.</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_InstallationDependenciesType</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Dictionary of system dependencies, with package managers as keys. Different</span>
+<span class="w">    </span><span class="sd">"""Dictionary of system dependencies, with package managers as keys. Different</span>
 <span class="sd">    distributions use different package managers. For example, CentOS and Fedora use</span>
 <span class="sd">    `yum`, and Debian and Ubuntu use `apt` and `dpkg`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">apt</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
     <span class="n">debs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
@@ -393,14 +393,14 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_TemplateArgumentsType</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Arguments (i.e., variables) that are used in the template.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Arguments (i.e., variables) that are used in the template."""</span>
 
     <span class="n">required</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
     <span class="n">optional</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_BaseTemplateType</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Keys common to both types of templates: binaries and source.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Keys common to both types of templates: binaries and source."""</span>
 
     <span class="n">arguments</span><span class="p">:</span> <span class="n">_TemplateArgumentsType</span>
     <span class="n">env</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
@@ -409,21 +409,21 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_SourceTemplateType</span><span class="p">(</span><span class="n">_BaseTemplateType</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Template that defines how to install software by source.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Template that defines how to install software by source."""</span>
 
     <span class="k">pass</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_BinariesTemplateType</span><span class="p">(</span><span class="n">_BaseTemplateType</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Template that defines how to install software from pre-compiled binaries.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Template that defines how to install software from pre-compiled binaries."""</span>
 
     <span class="n">urls</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="TemplateType"><a class="viewcode-back" href="../../../api/neurodocker.reproenv.types.html#neurodocker.reproenv.types.TemplateType">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">TemplateType</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Dictionary that includes a template for installing software from binaries, a</span>
+<span class="w">    </span><span class="sd">"""Dictionary that includes a template for installing software from binaries, a</span>
 <span class="sd">    template for installing software from source, or both.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">binaries</span><span class="p">:</span> <span class="n">_BinariesTemplateType</span>
@@ -432,7 +432,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_SingularityHeaderType</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Dictionary that defines the header of a Singularity recipe.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Dictionary that defines the header of a Singularity recipe."""</span>
 
     <span class="n">bootstrap</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">from_</span><span class="p">:</span> <span class="nb">str</span>

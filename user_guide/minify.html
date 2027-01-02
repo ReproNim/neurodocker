@@ -407,12 +407,12 @@ The only directory that is pruned is <code class="code docutils literal notransl
 installation. This means that important directories like <code class="code docutils literal notranslate"><span class="pre">/usr</span></code> and
 <code class="code docutils literal notranslate"><span class="pre">/bin</span></code> are untouched, and the container can still be used interactively.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a Docker image with ANTs, and download a functional scan.</span>
-<span class="nv">download_cmd</span><span class="o">=</span><span class="s2">&quot;curl -fsSL -o /home/func.nii.gz http://psydata.ovgu.de/studyforrest/phase2/sub-01/ses-movie/func/sub-01_ses-movie_task-movie_run-1_bold.nii.gz&quot;</span>
+<span class="nv">download_cmd</span><span class="o">=</span><span class="s2">"curl -fsSL -o /home/func.nii.gz http://psydata.ovgu.de/studyforrest/phase2/sub-01/ses-movie/func/sub-01_ses-movie_task-movie_run-1_bold.nii.gz"</span>
 neurodocker<span class="w"> </span>generate<span class="w"> </span>docker<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--pkg-manager<span class="w"> </span>yum<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--base-image<span class="w"> </span>centos:7<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--ants<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">2</span>.3.1<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--run<span class="o">=</span><span class="s2">&quot;</span><span class="nv">$download_cmd</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--run<span class="o">=</span><span class="s2">"</span><span class="nv">$download_cmd</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span><span class="p">|</span><span class="w"> </span>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>ants:2.3.1<span class="w"> </span>-
 
 <span class="c1"># Run the container in the background.</span>
@@ -420,11 +420,11 @@ docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </
 
 <span class="c1"># Find all of the files under `/opt` that are not used by the command(s),</span>
 <span class="c1"># and queue those files for deletion.</span>
-<span class="nv">cmd</span><span class="o">=</span><span class="s2">&quot;antsMotionCorr -d 3 -a /home/func.nii.gz -o /home/func_avg.nii.gz&quot;</span>
+<span class="nv">cmd</span><span class="o">=</span><span class="s2">"antsMotionCorr -d 3 -a /home/func.nii.gz -o /home/func_avg.nii.gz"</span>
 neurodocker<span class="w"> </span>minify<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--container<span class="w"> </span>ants-container<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--dir<span class="w"> </span>/opt<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="s2">&quot;</span><span class="nv">$cmd</span><span class="s2">&quot;</span>
+<span class="w">    </span><span class="s2">"</span><span class="nv">$cmd</span><span class="s2">"</span>
 <span class="c1"># Read through the list of files that will be deleted, and respond with</span>
 <span class="c1"># the keyboard. Then, create a new Docker image using the pruned container.</span>
 docker<span class="w"> </span><span class="nb">export</span><span class="w"> </span>ants-container<span class="w"> </span><span class="p">|</span><span class="w"> </span>docker<span class="w"> </span>import<span class="w"> </span>-<span class="w"> </span>ants:2.3.1-min-motioncorr

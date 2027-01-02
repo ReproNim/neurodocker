@@ -411,7 +411,7 @@ after you exit the Docker image.</p>
 <span class="w">    </span>--base-image<span class="w"> </span>debian:bullseye-slim<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--miniconda<span class="w"> </span><span class="se">\</span>
 <span class="w">        </span><span class="nv">version</span><span class="o">=</span>latest<span class="w"> </span><span class="se">\</span>
-<span class="w">        </span><span class="nv">conda_install</span><span class="o">=</span><span class="s2">&quot;matplotlib notebook numpy pandas seaborn&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">        </span><span class="nv">conda_install</span><span class="o">=</span><span class="s2">"matplotlib notebook numpy pandas seaborn"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--user<span class="w"> </span>nonroot<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--workdir<span class="w"> </span>/work<span class="w"> </span><span class="se">\</span>
 &gt;<span class="w"> </span>notebook.Dockerfile
@@ -435,10 +435,10 @@ docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>multi-conda-env<span class="w"> </span>bash
 <span class="c1"># Pandas is installed in envA.</span>
 conda<span class="w"> </span>activate<span class="w"> </span>envA
-python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import pandas&quot;</span>
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import pandas"</span>
 <span class="c1"># Scipy is installed in envB.</span>
 conda<span class="w"> </span>activate<span class="w"> </span>envB
-python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import scipy&quot;</span>
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import scipy"</span>
 </pre></div>
 </div>
 </section>

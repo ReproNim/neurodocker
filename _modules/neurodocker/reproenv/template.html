@@ -356,7 +356,7 @@
                 <article class="bd-article">
                   
   <h1>Source code for neurodocker.reproenv.template</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Template objects.&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Template objects."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -373,7 +373,7 @@
 
 
 <div class="viewcode-block" id="Template"><a class="viewcode-back" href="../../../api/neurodocker.reproenv.template.html#neurodocker.reproenv.template.Template">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">Template</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Template object.</span>
+<span class="w">    </span><span class="sd">"""Template object.</span>
 
 <span class="sd">    This class makes it more convenient to work with templates. It also allows one to</span>
 <span class="sd">    set keyword arguments for instances of templates. For example, if a template calls</span>
@@ -394,7 +394,7 @@
 <span class="sd">    source_kwds : dict</span>
 <span class="sd">        Keyword arguments passed to the source section of the template. All keys and</span>
 <span class="sd">        values must be strings.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -413,18 +413,18 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_source</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">_SourceTemplate</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_source_kwds</span> <span class="o">=</span> <span class="p">{}</span> <span class="k">if</span> <span class="n">source_kwds</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">source_kwds</span>
 
-        <span class="k">if</span> <span class="s2">&quot;binaries&quot;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"binaries"</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_binaries</span> <span class="o">=</span> <span class="n">_BinariesTemplate</span><span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="p">[</span><span class="s2">&quot;binaries&quot;</span><span class="p">],</span> <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">_binaries_kwds</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="p">[</span><span class="s2">"binaries"</span><span class="p">],</span> <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">_binaries_kwds</span>
             <span class="p">)</span>
-        <span class="k">if</span> <span class="s2">&quot;source&quot;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"source"</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_source</span> <span class="o">=</span> <span class="n">_SourceTemplate</span><span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="p">[</span><span class="s2">&quot;source&quot;</span><span class="p">],</span> <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">_source_kwds</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="p">[</span><span class="s2">"source"</span><span class="p">],</span> <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">_source_kwds</span>
             <span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">binaries</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">_BinariesTemplate</span><span class="p">:</span>
@@ -436,14 +436,14 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">alert</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the template&#39;s `alert` property. Return an empty string if it does</span>
+<span class="w">        </span><span class="sd">"""Return the template's `alert` property. Return an empty string if it does</span>
 <span class="sd">        not exist.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;alert&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span></div>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"alert"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span></div>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_BaseInstallationTemplate</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Base class for installation template classes.</span>
+<span class="w">    </span><span class="sd">"""Base class for installation template classes.</span>
 
 <span class="sd">    This class and its subclasses make it more convenient to work with templates.</span>
 <span class="sd">    It also allows one to set keyword arguments for instances of templates. For example,</span>
@@ -458,7 +458,7 @@
 <span class="sd">    kwds</span>
 <span class="sd">        Keyword arguments to pass to the template. All values must be strings. Values</span>
 <span class="sd">        that are not strings are cast to string.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -481,18 +481,18 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_set_kwds_as_attrs</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="si">}</span><span class="s2">, **</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_kwds</span><span class="si">}</span><span class="s2">)&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="si">}</span><span class="s2">, **</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_kwds</span><span class="si">}</span><span class="s2">)"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">validate_kwds</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Raise `TemplateKeywordArgumentError` if keyword arguments to template are</span>
+<span class="w">        </span><span class="sd">"""Raise `TemplateKeywordArgumentError` if keyword arguments to template are</span>
 <span class="sd">        invalid.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Check that all required keywords were provided by user.</span>
         <span class="n">req_keys_not_found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">required_arguments</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_kwds</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">req_keys_not_found</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">TemplateKeywordArgumentError</span><span class="p">(</span>
-                <span class="s2">&quot;Missing required arguments: &#39;</span><span class="si">{}</span><span class="s2">&#39;.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
-                    <span class="s2">&quot;&#39;, &#39;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">req_keys_not_found</span><span class="p">)</span>
+                <span class="s2">"Missing required arguments: '</span><span class="si">{}</span><span class="s2">'."</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                    <span class="s2">"', '"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">req_keys_not_found</span><span class="p">)</span>
                 <span class="p">)</span>
             <span class="p">)</span>
 
@@ -501,29 +501,29 @@
         <span class="n">unknown_kwds</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_kwds</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">all_kwds</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">unknown_kwds</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">TemplateKeywordArgumentError</span><span class="p">(</span>
-                <span class="s2">&quot;Keyword argument provided is not specified in template: &#39;</span><span class="si">{}</span><span class="s2">&#39;.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
-                    <span class="s2">&quot;&#39;, &#39;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">unknown_kwds</span><span class="p">)</span>
+                <span class="s2">"Keyword argument provided is not specified in template: '</span><span class="si">{}</span><span class="s2">'."</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                    <span class="s2">"', '"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">unknown_kwds</span><span class="p">)</span>
                 <span class="p">)</span>
             <span class="p">)</span>
         <span class="c1"># Check that version is valid.</span>
-        <span class="k">if</span> <span class="s2">&quot;version&quot;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">required_arguments</span><span class="p">:</span>
-            <span class="c1"># At this point, we are certain &quot;version&quot; has been provided.</span>
-            <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kwds</span><span class="p">[</span><span class="s2">&quot;version&quot;</span><span class="p">]</span>
-            <span class="c1"># Templates for builds from source have versions `{&quot;ANY&quot;}` because they can</span>
+        <span class="k">if</span> <span class="s2">"version"</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">required_arguments</span><span class="p">:</span>
+            <span class="c1"># At this point, we are certain "version" has been provided.</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kwds</span><span class="p">[</span><span class="s2">"version"</span><span class="p">]</span>
+            <span class="c1"># Templates for builds from source have versions `{"ANY"}` because they can</span>
             <span class="c1"># ideally build any version.</span>
             <span class="k">if</span> <span class="p">(</span>
                 <span class="n">v</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">versions</span>
                 <span class="c1"># This indicates a source method.</span>
-                <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">versions</span> <span class="o">!=</span> <span class="p">{</span><span class="s2">&quot;ANY&quot;</span><span class="p">}</span>
+                <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">versions</span> <span class="o">!=</span> <span class="p">{</span><span class="s2">"ANY"</span><span class="p">}</span>
                 <span class="c1"># The presence of * in the list of binary urls indicates that any</span>
                 <span class="c1"># version is allowed. It also suggests that the version passed by</span>
                 <span class="c1"># the user is substituted into the URL for the binaries.</span>
-                <span class="c1"># TODO: consider changing {&quot;ANY&quot;} to &quot;*&quot; in source methods.</span>
-                <span class="ow">and</span> <span class="s2">&quot;*&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">versions</span>
+                <span class="c1"># TODO: consider changing {"ANY"} to "*" in source methods.</span>
+                <span class="ow">and</span> <span class="s2">"*"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">versions</span>
             <span class="p">):</span>
                 <span class="k">raise</span> <span class="n">TemplateKeywordArgumentError</span><span class="p">(</span>
-                    <span class="s2">&quot;Unknown version &#39;</span><span class="si">{}</span><span class="s2">&#39;. Allowed versions are &#39;</span><span class="si">{}</span><span class="s2">&#39;.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
-                        <span class="n">v</span><span class="p">,</span> <span class="s2">&quot;&#39;, &#39;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">versions</span><span class="p">)</span>
+                    <span class="s2">"Unknown version '</span><span class="si">{}</span><span class="s2">'. Allowed versions are '</span><span class="si">{}</span><span class="s2">'."</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                        <span class="n">v</span><span class="p">,</span> <span class="s2">"', '"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">versions</span><span class="p">)</span>
                     <span class="p">)</span>
                 <span class="p">)</span>
 
@@ -532,9 +532,9 @@
         <span class="n">shadowed</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_kwds</span><span class="p">)</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="nb">dir</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">shadowed</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">TemplateKeywordArgumentError</span><span class="p">(</span>
-                <span class="s2">&quot;Invalid keyword arguments: &#39;</span><span class="si">{}</span><span class="s2">&#39;. If these keywords are used by the&quot;</span>
-                <span class="s2">&quot; template, then the template must be modified to use different&quot;</span>
-                <span class="s2">&quot; keywords.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">&quot;&#39;, &#39;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">shadowed</span><span class="p">))</span>
+                <span class="s2">"Invalid keyword arguments: '</span><span class="si">{}</span><span class="s2">'. If these keywords are used by the"</span>
+                <span class="s2">" template, then the template must be modified to use different"</span>
+                <span class="s2">" keywords."</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"', '"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">shadowed</span><span class="p">))</span>
             <span class="p">)</span>
         <span class="c1"># Set optional arguments to their default value, if the argument was not</span>
         <span class="c1"># provided.</span>
@@ -551,24 +551,24 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">env</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;env&quot;</span><span class="p">,</span> <span class="p">{})</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"env"</span><span class="p">,</span> <span class="p">{})</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">instructions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;instructions&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"instructions"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">arguments</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mapping</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;arguments&quot;</span><span class="p">,</span> <span class="p">{})</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"arguments"</span><span class="p">,</span> <span class="p">{})</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">required_arguments</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-        <span class="n">args</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">arguments</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;required&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">args</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">arguments</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"required"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="k">return</span> <span class="nb">set</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="k">if</span> <span class="n">args</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">set</span><span class="p">()</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">optional_arguments</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
-        <span class="n">args</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">arguments</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;optional&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">args</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">arguments</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"optional"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">args</span> <span class="k">if</span> <span class="n">args</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">{}</span>
 
     <span class="nd">@property</span>
@@ -576,20 +576,20 @@
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">dependencies</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pkg_manager</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-        <span class="n">deps_dict</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;dependencies&quot;</span><span class="p">,</span> <span class="p">{})</span>
+        <span class="n">deps_dict</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dependencies"</span><span class="p">,</span> <span class="p">{})</span>
         <span class="c1"># TODO: not sure why the following line raises a type error in mypy.</span>
         <span class="k">return</span> <span class="n">deps_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pkg_manager</span><span class="p">,</span> <span class="p">[])</span>  <span class="c1"># type: ignore[return-value]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">install</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pkgs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">opts</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-            <span class="s2">&quot;This method is meant to be patched by renderer objects, so it can be used&quot;</span>
-            <span class="s2">&quot; in templates and have access to the pkg_manager being used.&quot;</span>
+            <span class="s2">"This method is meant to be patched by renderer objects, so it can be used"</span>
+            <span class="s2">" in templates and have access to the pkg_manager being used."</span>
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">install_dependencies</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opts</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-            <span class="s2">&quot;This method is meant to be patched by renderer objects, so it can be used&quot;</span>
-            <span class="s2">&quot; in templates and have access to the pkg_manager being used.&quot;</span>
+            <span class="s2">"This method is meant to be patched by renderer objects, so it can be used"</span>
+            <span class="s2">" in templates and have access to the pkg_manager being used."</span>
         <span class="p">)</span>
 
 
@@ -601,7 +601,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">urls</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
         <span class="c1"># TODO: how can the code be changed so this cast is not necessary?</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_template</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">_BinariesTemplateType</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;urls&quot;</span><span class="p">,</span> <span class="p">{})</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"urls"</span><span class="p">,</span> <span class="p">{})</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">versions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
@@ -616,7 +616,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">versions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;ANY&quot;</span><span class="p">}</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"ANY"</span><span class="p">}</span>
 </pre></div>
 
                 </article>
